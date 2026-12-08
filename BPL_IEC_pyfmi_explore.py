@@ -5,6 +5,8 @@
 # 2026-09-28 - Decrease the framework to what is necessary and move matlotlib and numpy to the other setup-file
 # 2026-09-28 - Change indentaiton from 3 spaces to 4 using black
 # 2026-10-24 - Added clean-up section at the end
+# 2026-12-08 - Adjusted clean-up list - added component_list_minimum
+# 2026-12-08 - Change to time_discrete_states
 # ------------------------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------
@@ -1042,7 +1044,7 @@ def describe(name, decimals=3):
         )
 
     elif name in ["parts"]:
-        describe_parts(component_list_minimum)
+        describe_parts()
 
     elif name in ["MSL"]:
         describe_MSL()
@@ -1063,9 +1065,9 @@ FMU_explore_info()
 #------------------------------------------------------------------------------------------------------------------
 
 del parValue, parLocation, parCheck
-del model, fmu_model, fmu_process_diagram
+del fmu_model, fmu_process_diagram, component_list_minimum
 del MSL_usage, MSL_version, BPL_version
-del opts_std, simulationTime, timeDiscreteStates
+del opts_std, simulationTime, time_discrete_states
 del flag_type, flag_vendor
 del lines
 
