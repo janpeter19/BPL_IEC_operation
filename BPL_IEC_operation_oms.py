@@ -7,6 +7,7 @@
 # 2026-09-28 - Change indentaiton from 3 spaces to 4 
 # 2026-11-09 - Modified for oms
 # 2026-11-19 - Corrected options including now self.simulationTime instead of just simulationTime
+# 2026-12-11 - Change to time_discrete_states
 #------------------------------------------------------------------------------------------------------------------
 
 #--------------------------------------------------------------------------------------------------
@@ -73,7 +74,7 @@ simulationTime = 100.0
 options = ['self.model.setLoggingInterval(self.simulationTime/550)']
 
 # Dictionary of time discrete states
-timeDiscreteStates = {} 
+time_discrete_states = {} 
 
 # Define a minimal compoent list of the model as a starting point for describe('parts')
 component_list_minimum = []
