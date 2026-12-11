@@ -987,61 +987,7 @@ def describe(name, decimals=3):
     """Look up description of culture, media, as well as parameters and variables in the model code"""
 
     if name == "chromatography":
-        print(
-            "Ion exchange chromatorgraphy controlled with varying salt-concentration. The pH is kept constant."
-        )
-
-    elif name in ["liquidphase", "media"]:
-        P = model.get("liquidphase.P")[0]
-        P_description = model.get_variable_description("liquidphase.P")
-        P_mw = model.get("liquidphase.mw[1]")[0]
-        A = model.get("liquidphase.A")[0]
-        A_description = model.get_variable_description("liquidphase.A")
-        A_mw = model.get("liquidphase.mw[2]")[0]
-        E = model.get("liquidphase.E")[0]
-        E_description = model.get_variable_description("liquidphase.E")
-        E_mw = model.get("liquidphase.mw[3]")[0]
-        PS = model.get("liquidphase.PS")[0]
-        PS_description = model.get_variable_description("liquidphase.PS")
-        PS_mw = model.get("liquidphase.mw[4]")[0]
-        AS = model.get("liquidphase.AS")[0]
-        AS_description = model.get_variable_description("liquidphase.AS")
-        AS_mw = model.get("liquidphase.mw[5]")[0]
-
-        print(
-            "Chromatography liquidphase (or mobilephase) substances included in the model"
-        )
-        print()
-        print(
-            P_description,
-            "                 - index = ",
-            P,
-            "- molecular weight = ",
-            P_mw,
-            "Da",
-        )
-        print(A_description, "      - index = ", A, "- molecular weight = ", A_mw, "Da")
-        print(
-            E_description,
-            "                     - index = ",
-            E,
-            "- molecular weight = ",
-            E_mw,
-            "Da",
-        )
-        print(
-            PS_description,
-            "           - index = ",
-            PS,
-            "- molecular weight = ",
-            PS_mw,
-            "Da",
-        )
-        print(AS_description, "- index = ", AS, "- molecular weight = ", AS_mw, "Da")
-        print()
-        print(
-            "Note that both proteins P and A as well as the salt-ion E is modelled to the same mobile phase volume."
-        )
+        print("Ion exchange chromatorgraphy controlled with varying salt-concentration. The pH is kept constant.")
 
     elif name in ["parts"]:
         describe_parts()
