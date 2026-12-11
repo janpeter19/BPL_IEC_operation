@@ -30,7 +30,7 @@ if platform.system() == 'Linux':
 if platform.system() == 'Windows':
     print('Windows - run FMU pre-compiled JModelica 2.14')
     fmu_model ='BPL_IEC_Column_system_operation_windows_jm_cs.fmu'
-    model_description = read_model_description(fmu_model)  
+    model = read_model_description(fmu_model)  
     flag_vendor = 'JM'
     flag_type = 'CS'
 elif platform.system() == 'Linux': 
@@ -39,7 +39,7 @@ elif platform.system() == 'Linux':
     if flag_vendor in ['','JM','jm']:    
         print('Linux - run FMU pre-compiled JModelica 2.4')
         fmu_model ='BPL_IEC_Column_system_operation_linux_jm_cs.fmu'      
-        model_description = read_model_description(fmu_model) 
+        model = read_model_description(fmu_model) 
     if flag_vendor in ['OM','om']:
         print('Linux - run FMU pre-compiled OpenModelica') 
         if flag_type in ['CS','cs']:         
@@ -47,7 +47,7 @@ elif platform.system() == 'Linux':
             model_description = read_model_description(fmu_model) 
         if flag_type in ['ME','me']:         
             fmu_model ='BPL_IEC_Column_system_operation_linux_om_me.fmu' 
-            model_description = read_model_description(fmu_model) 
+            model = read_model_description(fmu_model) 
     else:    
         print('There is no FMU for this platform')
 
@@ -61,7 +61,7 @@ else:
 
 # Provide various MSL and BPL versions
 if flag_vendor in ['JM', 'jm']:
-    constants = [v for v in model_description.modelVariables if v.causality == 'local'] 
+    constants = [v for v in model.modelVariables if v.causality == 'local'] 
     MSL_usage = [x[1] for x in [(constants[k].name, constants[k].start) \
                       for k in range(len(constants))] if 'MSL.usage' in x[0]][0]   
     MSL_version = [x[1] for x in [(constants[k].name, constants[k].start) \
@@ -81,7 +81,7 @@ else:
 simulationTime = 100.0
 
 # Dictionary of time discrete states
-timeDiscreteStates = {} 
+time_discrete_states = {} 
 
 # Define a minimal compoent list of the model as a starting point for describe('parts')
 component_list_minimum = []
@@ -208,3 +208,10 @@ def profile(t_n, id):
     for j in list(range(1,9)):
         data[j] = sim_res['column.column_section[' + str(j) + '].c[' + str(id) + ']'][t_n]
     return data
+    
+    
+#------------------------------------------------------------------------------------------------------------------
+#  Clean-up
+#------------------------------------------------------------------------------------------------------------------
+
+del model
